@@ -1,0 +1,26 @@
+
+name: Teste do Sistema Bancario
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  executar-java:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Baixar codigo
+        uses: actions/checkout@v4
+
+      - name: Configurar Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - name: Compilar projeto
+        run: javac -encoding UTF-8 -d out src/*.java
+
+      - name: Executar sistema bancario
+        run: java -cp out Main
